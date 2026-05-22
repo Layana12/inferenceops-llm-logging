@@ -1,0 +1,7 @@
+{$PUBLIC_FRONTEND_HOST} {
+  reverse_proxy frontend:80
+}
+
+{$PUBLIC_API_HOST} {
+  reverse_proxy backend:8000
+}
