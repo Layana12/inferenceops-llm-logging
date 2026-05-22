@@ -5,13 +5,13 @@ Hi Ollive team,
 I completed the lightweight inference logging and ingestion system assignment.
 
 GitHub repository:
-<repo link>
+https://github.com/Layana12/inferenceops-llm-logging
 
 Architecture notes:
-<ARCHITECTURE.md link>
+https://github.com/Layana12/inferenceops-llm-logging/blob/main/ARCHITECTURE.md
 
 Demo:
-<public demo link>
+https://wrapped-textile-jefferson-helicopter.trycloudflare.com
 
 Highlights:
 

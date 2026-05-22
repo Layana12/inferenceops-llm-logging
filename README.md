@@ -2,6 +2,14 @@
 
 InferenceOps is a lightweight inference logging and ingestion system for LLM applications. It includes a multi-turn chatbot, a provider wrapper around model calls, near real-time inference logging, PostgreSQL storage, conversation management, PII redaction, and an operations dashboard for latency, throughput, token usage, and errors.
 
+## Demo
+
+- Live application: https://wrapped-textile-jefferson-helicopter.trycloudflare.com
+- API health: https://beings-email-supports-roy.trycloudflare.com/health
+- API docs: https://beings-email-supports-roy.trycloudflare.com/docs
+
+The demo link is public and can be opened by reviewers without running the project on their machine. The links above are backed by a temporary public tunnel for assignment review; production deployment notes are included below for a permanent server/domain setup.
+
 ## Features
 
 - Multi-turn chatbot with short conversation context
@@ -12,7 +20,7 @@ InferenceOps is a lightweight inference logging and ingestion system for LLM app
 - Dashboard for request volume, average latency, p95 latency, errors, model breakdown, and token usage
 - Docker Compose one-command local setup
 - Multi-provider router for OpenAI, DeepSeek, Grok, and Gemini
-- Local fallback mode when no provider API key is configured
+- Graceful provider fallback when a configured model is unavailable or rate-limited
 
 ## Tech Stack
 
@@ -56,13 +64,9 @@ To also run the optional Redis ingestion worker:
 docker compose --profile worker up --build
 ```
 
-Open:
+When running the stack yourself, Docker exposes the frontend on port `5173` and the backend on port `8000` on your machine.
 
-- Frontend: http://localhost:5173
-- Backend health: http://localhost:8000/health
-- API docs: http://localhost:8000/docs
-
-The app also works without an API key by using a local fallback response. That keeps the ingestion, dashboard, and conversation flows testable during review.
+The app also has a fallback response path so the ingestion, dashboard, and conversation flows remain testable if a provider key is missing or rate-limited.
 
 ## Public Deployment
 
@@ -158,7 +162,7 @@ PII redaction is applied before previews and error messages are stored. The curr
 - Provider errors are captured in `inference_logs` with status `error`.
 - Cancelled conversations reject new messages and remain visible in the UI.
 - Logging failures are swallowed after rollback so the chat response path is not coupled to observability availability.
-- If no API key is configured, local fallback mode keeps the demo functional.
+- If no API key is configured or a provider is rate-limited, a fallback response path keeps the demo functional.
 - Streaming endpoint is present as a foundation; production usage should add stream-completion logging and disconnect detection.
 
 ## Tradeoffs
